@@ -26,7 +26,7 @@
     "vue-echarts": "^8.3.2",
     "vue-router": "^4.5.0",
     "vue-the-mask": "^0.11.1",
-    "vuetify": "^3.13.8",
+    "vuetify": "^4.3.5",
     "yup": "^1.7.1"
   },
   "devDependencies": {
