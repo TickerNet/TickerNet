@@ -16,6 +16,12 @@ describe('normalizeCronExpression', () => {
     expect(normalizeCronExpression('0 0 12 * * 0,7')).toBe('0 0 12 * * 0,0')
   })
 
+  it('maps ranges ending in 7 to ranges ending in 6,0', () => {
+    expect(normalizeCronExpression('0 0 12 * * 5-7')).toBe('0 0 12 * * 5-6,0')
+    expect(normalizeCronExpression('0 0 12 * * 6-7')).toBe('0 0 12 * * 6,0')
+    expect(normalizeCronExpression('0 0 12 * * 0,5-7')).toBe('0 0 12 * * 0,5-6,0')
+  })
+
   it('does not touch 7 in any other segment', () => {
     expect(normalizeCronExpression('0 0 12 7 * *')).toBe('0 0 12 7 * *')
     expect(normalizeCronExpression('7 0 12 * * *')).toBe('7 0 12 * * *')
