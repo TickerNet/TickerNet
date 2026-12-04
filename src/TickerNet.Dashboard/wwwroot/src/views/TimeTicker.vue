@@ -1293,7 +1293,7 @@ const canBeForceDeleted = ref<string[]>([])
                   </v-icon>
                   <v-icon size="x-small" class="mr-1" v-else-if="hasStatus(item.status, Status.Done) || hasStatus(item.status, Status.DueDone)"> mdi-check-circle </v-icon>
                   <v-icon size="x-small" class="mr-1" v-else-if="hasStatus(item.status, Status.Skipped)"> mdi-debug-step-over </v-icon>
-                  <span class="font-weight-medium text-caption">{{ item.status }}</span>
+                  <span class="font-weight-medium text-body-small">{{ item.status }}</span>
                 </v-chip>
               </div>
             </template>
@@ -1309,7 +1309,7 @@ const canBeForceDeleted = ref<string[]>([])
                 class="custom-icon"
               >
                 <p
-                  class="blue-underline mr-2 text-caption"
+                  class="blue-underline mr-2 text-body-small"
                   @click="tickerRequestDialog.open({ id: item.id })"
                 >
                   {{ item.requestType }}
@@ -1327,7 +1327,7 @@ const canBeForceDeleted = ref<string[]>([])
                   <div class="dot-carousel"></div>
                 </div>
               </div>
-              <div v-else class="text-caption">
+              <div v-else class="text-body-small">
                 {{
                   hasStatus(item.status, Status.Cancelled) || hasStatus(item.status, Status.Queued)
                     ? ''
@@ -1357,7 +1357,7 @@ const canBeForceDeleted = ref<string[]>([])
             </template>
 
             <template v-slot:item.lockHolder="{ item }">
-              <span class="text-caption">{{ item.lockHolder }}</span>
+              <span class="text-body-small">{{ item.lockHolder }}</span>
               <v-tooltip v-if="item.lockHolder != ''" activator="parent" location="left">
                 <span>Locked At: {{ formatDate(item.lockedAt, true, timeZoneStore.effectiveTimeZone) }}</span>
               </v-tooltip>
@@ -2789,6 +2789,12 @@ const canBeForceDeleted = ref<string[]>([])
   border: 1px solid transparent;
   transition: all 0.3s ease;
   position: relative;
+}
+
+/* Vuetify 4 colour classes no longer use !important, so the rule above would hide the
+   selected button's colour. Restate it for the selected (primary) button. */
+.chart-btn-vertical.bg-primary {
+  background: rgb(var(--v-theme-primary));
 }
 
 .chart-btn-vertical.v-btn--active {

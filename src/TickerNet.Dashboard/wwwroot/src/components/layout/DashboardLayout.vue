@@ -312,8 +312,8 @@ const handleForceUIUpdate = () => {
                   </v-btn>
                 </template>
 
-                <v-card elevation="4" class="timezone-card">
-                  <v-card-title class="text-subtitle-2">
+                <v-card elevation="2" class="timezone-card">
+                  <v-card-title class="text-title-small">
                     Display Time Zone
                   </v-card-title>
                   <v-card-text class="pt-2">

@@ -19,6 +19,18 @@ export default defineConfig(({ mode }) => {
     // Use dynamic base only in production, normal base in development
     base: mode === 'production' ? '/__dynamic_base__/' : '/',
 
+    // Vuetify 4 stacks overlays (a menu inside a dialog) through one shared module. In dev,
+    // Vite can load these from two places and break the stacking, so pre-bundle them together.
+    optimizeDeps: {
+      include: [
+        'vuetify/components/VOverlay',
+        'vuetify/components/VDialog',
+        'vuetify/components/VMenu',
+        'vuetify/components/VSelect',
+        'vuetify/components/VTooltip',
+      ],
+    },
+
     build: {
       outDir: 'dist',
       assetsDir: 'assets',

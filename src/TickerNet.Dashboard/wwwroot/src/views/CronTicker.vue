@@ -1540,6 +1540,12 @@ const refreshData = async () => {
   margin: 0;
 }
 
+/* Vuetify 4 colour classes no longer use !important, so the rule above would hide the
+   selected button's colour. Restate it for the selected (primary) button. */
+.chart-btn-vertical.bg-primary {
+  background: rgb(var(--v-theme-primary));
+}
+
 .chart-btn-vertical:hover {
   transform: translateX(-3px) scale(1.05);
   background: rgba(100, 181, 246, 0.2);
