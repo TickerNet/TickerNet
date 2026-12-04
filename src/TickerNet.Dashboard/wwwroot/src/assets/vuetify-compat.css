@@ -1,0 +1,28 @@
+/*
+ * Keeps the dashboard looking as it did on Vuetify 3. Loaded from main.ts right after
+ * 'vuetify/styles', so these rules join Vuetify's own cascade layers instead of creating them.
+ * See https://vuetifyjs.com/en/getting-started/upgrade-guide/
+ */
+
+/* Vuetify 4 dropped the global margin and padding reset; the dashboard's headings, paragraphs
+   and lists were laid out with it, so restore it for those elements only. */
+@layer vuetify-core.reset {
+  ul, ol, figure, details, summary {
+    padding: 0;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6, p {
+    margin: 0;
+  }
+}
+
+/* Vuetify 4 buttons no longer uppercase their text or space out its letters. Restore both,
+   below the utility layer so classes like text-none (and the dashboard's own unlayered
+   styles) still win. */
+@layer vuetify-overrides {
+  .v-btn {
+    text-transform: uppercase;
+    letter-spacing: 0.0892857143em;
+  }
+}

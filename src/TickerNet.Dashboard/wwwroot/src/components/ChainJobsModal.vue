@@ -85,7 +85,7 @@
                   Request Example
                 </h3>
 
-                <v-card class="example-card" elevation="2">
+                <v-card class="example-card" elevation="1">
                   <v-card-item>
                     <template v-slot:append>
                       <v-btn
@@ -297,7 +297,7 @@
                           <div class="d-flex flex-column align-center">
                             <v-icon size="48" class="mb-2">mdi-account-plus</v-icon>
                             <div>No children added yet</div>
-                            <div class="text-caption">Click "Add Child" to create your first child job</div>
+                            <div class="text-body-small">Click "Add Child" to create your first child job</div>
                           </div>
                         </v-alert>
                       </div>
@@ -590,7 +590,7 @@
             <div class="d-flex flex-column align-center">
               <v-icon size="48" class="mb-2">mdi-account-child-circle</v-icon>
               <div>No grandchildren added yet</div>
-              <div class="text-caption">Click "Add Grandchild" to create your first grandchild job</div>
+              <div class="text-body-small">Click "Add Grandchild" to create your first grandchild job</div>
             </div>
           </v-alert>
         </div>

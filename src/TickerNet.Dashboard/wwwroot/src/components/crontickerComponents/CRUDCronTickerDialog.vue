@@ -296,7 +296,7 @@ defineExpose({
             <v-card-title class="py-4"> Example Data </v-card-title>
             <v-divider></v-divider>
             <v-container>
-              <v-card class="mx-auto my-8" elevation="16" max-width="344">
+              <v-card class="mx-auto my-8" elevation="4" max-width="344">
                 <v-card-item>
                   <template v-slot:append>
                     <v-btn
@@ -396,7 +396,7 @@ defineExpose({
                       persistent-hint
                       variant="outlined"
                     >
-                      <template v-slot:selection="{ item, index }">
+                      <template v-slot:selection="{ internalItem: item, index }">
                         <v-chip
                           v-if="item === Object(item)"
                           :text="item.title"
@@ -407,7 +407,7 @@ defineExpose({
                           @click:close="removeSelection(index)"
                         ></v-chip>
                       </template>
-                      <template v-slot:item="{ props, item }">
+                      <template v-slot:item="{ props, internalItem: item }">
                         <v-list-item v-if="item.raw.header && comboBoxSearch">
                           <span v-if="comboBoxModel.length < values.retries">
                             <v-chip size="small" variant="flat" label>

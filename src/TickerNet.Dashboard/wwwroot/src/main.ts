@@ -15,10 +15,8 @@ import * as components from 'vuetify/components'
 import * as directives from 'vuetify/directives'
 import { aliases, mdi } from 'vuetify/iconsets/mdi'
 import '@mdi/font/css/materialdesignicons.css'
-
-// Import Vuetify lab components
-import { VDateInput } from 'vuetify/labs/VDateInput'
-import { VPullToRefresh } from 'vuetify/labs/VPullToRefresh'
+// Keeps Vuetify 3 spacing and button text after the Vuetify 4 upgrade; must load after vuetify/styles
+import './assets/vuetify-compat.css'
 
 // Import VueTheMask for input masking
 import VueTheMask from 'vue-the-mask'
@@ -34,11 +32,7 @@ const pinia = createPinia()
 
 // Create Vuetify instance
 const vuetify = createVuetify({
-  components: {
-    ...components,
-    VDateInput,
-    VPullToRefresh
-  },
+  components,
   directives,
   date: {
     formats: {

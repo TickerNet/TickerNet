@@ -1,7 +1,7 @@
 <template>
   <div class="pagination-footer">
     <div class="pagination-info">
-      <span class="text-caption">
+      <span class="text-body-small">
         <template v-if="loading">
           <v-progress-circular
             size="12"
